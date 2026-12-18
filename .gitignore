@@ -94,3 +94,29 @@ venv/
 # ==========================================
 # uploads/
 # client/frontend/public/uploads/
+
+# Dependencies
+node_modules/
+client/node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Build files
+build/
+client/build/
+dist/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Cache
+.cache/
+client/.cache/
+
+# OS files
+.DS_Store
+Thumbs.db
