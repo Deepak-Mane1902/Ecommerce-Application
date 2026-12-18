@@ -1,5 +1,6 @@
 
 import express from "express";
+const authRouter = express.Router();
 
 import {
   testController,
@@ -14,7 +15,6 @@ import {
   requireSign,
 } from "../Middlewares/authMiddleware.js";
 
-const authRouter = express.Router();
 
 authRouter.post("/register", (req, res, next) => {
   console.log("REGISTER ROUTE MATCHED");
