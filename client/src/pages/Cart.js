@@ -15,6 +15,7 @@ import {
   FaCheckCircle,
   FaShoppingCart,
 } from "react-icons/fa";
+
 import Layout from "../components/layout/Layout";
 import "../styles/Cart.css";
 
@@ -62,7 +63,6 @@ const Cart = () => {
   const [discount, setDiscount] = useState(0);
   const [promoMessage, setPromoMessage] = useState("");
   const [promoApplied, setPromoApplied] = useState(false);
-  const [removedItem, setRemovedItem] = useState("");
 
   // Calculate subtotal
   const subtotal = useMemo(
@@ -74,13 +74,17 @@ const Cart = () => {
     [cartItems]
   );
 
+  // Calculate total quantity
   const totalQuantity = cartItems.reduce(
     (total, item) => total + item.quantity,
     0
   );
 
-  const shipping = subtotal === 0 || subtotal >= 2999 ? 0 : 99;
+  // Calculate shipping
+  const shipping =
+    subtotal === 0 || subtotal >= 2999 ? 0 : 99;
 
+  // Calculate final total
   const total = subtotal + shipping - discount;
 
   // Increase quantity
@@ -99,7 +103,10 @@ const Cart = () => {
     setCartItems((prev) =>
       prev.map((item) =>
         item.id === id
-          ? { ...item, quantity: Math.max(1, item.quantity - 1) }
+          ? {
+              ...item,
+              quantity: Math.max(1, item.quantity - 1),
+            }
           : item
       )
     );
@@ -107,10 +114,6 @@ const Cart = () => {
 
   // Remove product
   const removeItem = (id) => {
-    const item = cartItems.find((product) => product.id === id);
-
-    setRemovedItem(item?.name || "");
-
     setCartItems((prev) =>
       prev.filter((item) => item.id !== id)
     );
@@ -132,22 +135,31 @@ const Cart = () => {
 
     if (promoCode.trim().toUpperCase() === "WELCOME10") {
       if (subtotal === 0) {
-        setPromoMessage("Add products before applying a promo code.");
+        setPromoMessage(
+          "Add products before applying a promo code."
+        );
         return;
       }
 
-      const calculatedDiscount = Math.round(subtotal * 0.1);
+      const calculatedDiscount = Math.round(
+        subtotal * 0.1
+      );
 
       setDiscount(calculatedDiscount);
       setPromoApplied(true);
-      setPromoMessage("Congratulations! 10% discount applied.");
+      setPromoMessage(
+        "Congratulations! 10% discount applied."
+      );
     } else {
       setDiscount(0);
       setPromoApplied(false);
-      setPromoMessage("Invalid promo code. Please try again.");
+      setPromoMessage(
+        "Invalid promo code. Please try again."
+      );
     }
   };
 
+  // Handle checkout
   const handleCheckout = () => {
     const token = localStorage.getItem("token");
 
@@ -159,6 +171,7 @@ const Cart = () => {
     navigate("/checkout");
   };
 
+  // Format price
   const formatPrice = (price) =>
     `₹${price.toLocaleString("en-IN")}`;
 
@@ -189,7 +202,9 @@ const Cart = () => {
             <div className="cart-item-count">
               <FaShoppingCart />
               <span>
-                {totalQuantity} {totalQuantity === 1 ? "Item" : "Items"} in your cart
+                {totalQuantity}{" "}
+                {totalQuantity === 1 ? "Item" : "Items"} in
+                your cart
               </span>
             </div>
           </div>
@@ -199,6 +214,7 @@ const Cart = () => {
               <FaShoppingBag />
               <span>{totalQuantity}</span>
             </div>
+
             <div className="cart-floating-dot dot-one"></div>
             <div className="cart-floating-dot dot-two"></div>
             <div className="cart-floating-dot dot-three"></div>
@@ -217,11 +233,15 @@ const Cart = () => {
               <h2>Your cart is feeling lonely!</h2>
 
               <p>
-                Looks like you haven't added anything to your cart yet.
-                Let's find something you'll love.
+                Looks like you haven't added anything to
+                your cart yet. Let's find something you'll
+                love.
               </p>
 
-              <Link to="/products" className="continue-shopping-btn">
+              <Link
+                to="/products"
+                className="continue-shopping-btn"
+              >
                 Explore Products <FaArrowRight />
               </Link>
             </div>
@@ -235,7 +255,8 @@ const Cart = () => {
                   <div>
                     <h2>Your Products</h2>
                     <p>
-                      You have {totalQuantity} items in your shopping bag.
+                      You have {totalQuantity} items in your
+                      shopping bag.
                     </p>
                   </div>
 
@@ -249,10 +270,15 @@ const Cart = () => {
                     <article
                       className="cart-product-card"
                       key={item.id}
-                      style={{ animationDelay: `${index * 0.12}s` }}
+                      style={{
+                        animationDelay: `${index * 0.12}s`,
+                      }}
                     >
                       <div className="cart-product-image">
-                        <img src={item.image} alt={item.name} />
+                        <img
+                          src={item.image}
+                          alt={item.name}
+                        />
 
                         <span className="cart-product-category">
                           {item.category}
@@ -263,6 +289,7 @@ const Cart = () => {
                         <div className="cart-product-top">
                           <div>
                             <h3>{item.name}</h3>
+
                             <p className="cart-product-color">
                               Color: {item.color}
                             </p>
@@ -280,13 +307,20 @@ const Cart = () => {
 
                         <div className="cart-product-bottom">
                           <div className="cart-price">
-                            <strong>{formatPrice(item.price)}</strong>
-                            <del>{formatPrice(item.oldPrice)}</del>
+                            <strong>
+                              {formatPrice(item.price)}
+                            </strong>
+
+                            <del>
+                              {formatPrice(item.oldPrice)}
+                            </del>
                           </div>
 
                           <div className="cart-quantity">
                             <button
-                              onClick={() => decreaseQuantity(item.id)}
+                              onClick={() =>
+                                decreaseQuantity(item.id)
+                              }
                               aria-label="Decrease quantity"
                             >
                               <FaMinus />
@@ -295,7 +329,9 @@ const Cart = () => {
                             <span>{item.quantity}</span>
 
                             <button
-                              onClick={() => increaseQuantity(item.id)}
+                              onClick={() =>
+                                increaseQuantity(item.id)
+                              }
                               aria-label="Increase quantity"
                             >
                               <FaPlus />
@@ -303,7 +339,9 @@ const Cart = () => {
                           </div>
 
                           <strong className="cart-item-total">
-                            {formatPrice(item.price * item.quantity)}
+                            {formatPrice(
+                              item.price * item.quantity
+                            )}
                           </strong>
                         </div>
                       </div>
@@ -311,7 +349,10 @@ const Cart = () => {
                   ))}
                 </div>
 
-                <Link to="/products" className="cart-back-link">
+                <Link
+                  to="/products"
+                  className="cart-back-link"
+                >
                   <FaArrowLeft /> Continue Shopping
                 </Link>
 
@@ -331,21 +372,36 @@ const Cart = () => {
 
                 <div className="summary-details">
                   <div className="summary-row">
-                    <span>Subtotal ({totalQuantity} items)</span>
-                    <strong>{formatPrice(subtotal)}</strong>
+                    <span>
+                      Subtotal ({totalQuantity} items)
+                    </span>
+
+                    <strong>
+                      {formatPrice(subtotal)}
+                    </strong>
                   </div>
 
                   <div className="summary-row">
                     <span>Shipping Fee</span>
-                    <strong className={shipping === 0 ? "free-shipping" : ""}>
-                      {shipping === 0 ? "FREE" : formatPrice(shipping)}
+
+                    <strong
+                      className={
+                        shipping === 0 ? "free-shipping" : ""
+                      }
+                    >
+                      {shipping === 0
+                        ? "FREE"
+                        : formatPrice(shipping)}
                     </strong>
                   </div>
 
                   {discount > 0 && (
                     <div className="summary-row discount-row">
                       <span>Discount</span>
-                      <strong>-{formatPrice(discount)}</strong>
+
+                      <strong>
+                        -{formatPrice(discount)}
+                      </strong>
                     </div>
                   )}
                 </div>
@@ -356,24 +412,36 @@ const Cart = () => {
                     <FaTag /> Have a promo code?
                   </label>
 
-                  <form onSubmit={applyPromo} className="promo-form">
+                  <form
+                    onSubmit={applyPromo}
+                    className="promo-form"
+                  >
                     <input
                       type="text"
                       placeholder="Enter promo code"
                       value={promoCode}
-                      onChange={(e) => setPromoCode(e.target.value)}
+                      onChange={(e) =>
+                        setPromoCode(e.target.value)
+                      }
                       disabled={promoApplied}
                     />
 
-                    <button type="submit" disabled={promoApplied}>
+                    <button
+                      type="submit"
+                      disabled={promoApplied}
+                    >
                       {promoApplied ? "Applied" : "Apply"}
                     </button>
                   </form>
 
                   {promoMessage && (
-                    <p className={`promo-message ${
-                      promoApplied ? "promo-success" : "promo-error"
-                    }`}>
+                    <p
+                      className={`promo-message ${
+                        promoApplied
+                          ? "promo-success"
+                          : "promo-error"
+                      }`}
+                    >
                       {promoApplied && <FaCheckCircle />}
                       {promoMessage}
                     </p>
@@ -385,7 +453,10 @@ const Cart = () => {
                 {/* Total */}
                 <div className="summary-total">
                   <span>Total Amount</span>
-                  <strong>{formatPrice(total)}</strong>
+
+                  <strong>
+                    {formatPrice(total)}
+                  </strong>
                 </div>
 
                 <button
@@ -397,11 +468,15 @@ const Cart = () => {
 
                 <div className="cart-payment-note">
                   <FaShieldAlt />
-                  <span>Your payment information is protected.</span>
+
+                  <span>
+                    Your payment information is protected.
+                  </span>
                 </div>
 
                 <div className="cart-shipping-note">
                   <FaTruck />
+
                   <div>
                     <strong>Free Shipping</strong>
                     <p>On orders above ₹2,999</p>
@@ -415,8 +490,10 @@ const Cart = () => {
 
         {/* Bottom Benefits */}
         <section className="cart-benefits">
+
           <div className="cart-benefit">
             <FaTruck />
+
             <div>
               <h4>Fast Delivery</h4>
               <p>Quick and reliable shipping</p>
@@ -425,6 +502,7 @@ const Cart = () => {
 
           <div className="cart-benefit">
             <FaShieldAlt />
+
             <div>
               <h4>Secure Payments</h4>
               <p>Safe checkout experience</p>
@@ -433,11 +511,13 @@ const Cart = () => {
 
           <div className="cart-benefit">
             <FaCheckCircle />
+
             <div>
               <h4>Quality Products</h4>
               <p>Products you'll love</p>
             </div>
           </div>
+
         </section>
 
       </main>
