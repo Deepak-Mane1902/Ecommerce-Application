@@ -1,0 +1,96 @@
+
+# ==========================================
+# NODE MODULES
+# ==========================================
+node_modules/
+**/node_modules/
+
+# ==========================================
+# ENVIRONMENT VARIABLES
+# ==========================================
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# ==========================================
+# FRONTEND - REACT
+# ==========================================
+client/frontend/build/
+client/frontend/dist/
+client/frontend/.env
+client/frontend/.env.*
+!client/frontend/.env.example
+
+# ==========================================
+# BACKEND - NODE / EXPRESS
+# ==========================================
+dist/
+build/
+uploads/temp/
+tmp/
+temp/
+
+# ==========================================
+# LOG FILES
+# ==========================================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# ==========================================
+# BUILD & CACHE
+# ==========================================
+.cache/
+.parcel-cache/
+.turbo/
+coverage/
+.nyc_output/
+
+# ==========================================
+# EDITORS
+# ==========================================
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+# ==========================================
+# OPERATING SYSTEM
+# ==========================================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==========================================
+# TEMPORARY FILES
+# ==========================================
+*.tmp
+*.bak
+*.old
+*.swp
+*.swo
+
+# ==========================================
+# DATABASE FILES
+# ==========================================
+*.sqlite
+*.sqlite3
+*.db
+
+# ==========================================
+# PYTHON (IF USED)
+# ==========================================
+__pycache__/
+*.py[cod]
+venv/
+.env_venv/
+
+# ==========================================
+# OPTIONAL UPLOADS
+# Uncomment if you don't want to push uploads
+# ==========================================
+# uploads/
+# client/frontend/public/uploads/
