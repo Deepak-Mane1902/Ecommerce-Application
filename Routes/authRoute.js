@@ -1,5 +1,6 @@
 
 import express from "express";
+
 const authRouter = express.Router();
 
 import {
@@ -15,18 +16,24 @@ import {
   requireSign,
 } from "../Middlewares/authMiddleware.js";
 
+// Register
+authRouter.post(
+  "/register",
+  (req, res, next) => {
+    console.log("REGISTER ROUTE MATCHED");
+    console.log("Request body:", {
+      ...req.body,
+      password: "[HIDDEN]",
+    });
+    next();
+  },
+  registerController
+);
 
-authRouter.post("/register", (req, res, next) => {
-  console.log("REGISTER ROUTE MATCHED");
-  console.log("Request body:", {
-    ...req.body,
-    password: "[HIDDEN]",
-  });
-
-  next();
-}, registerController);
+// Login
 authRouter.post("/login", loginController);
 
+// Test route
 authRouter.get(
   "/test",
   requireSign,
@@ -34,7 +41,18 @@ authRouter.get(
   testController
 );
 
-router.get("/profile", authMiddleware, getProfileController);
-router.put("/profile", authMiddleware, updateProfileController);
+// Get user profile
+authRouter.get(
+  "/profile",
+  requireSign,
+  getProfileController
+);
+
+// Update user profile
+authRouter.put(
+  "/profile",
+  requireSign,
+  updateProfileController
+);
 
 export default authRouter;
